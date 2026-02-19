@@ -1,0 +1,117 @@
+{
+  "_comment": "Ground truth labels for AI accuracy regression testing. Each key maps to a test packet filename. QA Lead must validate all entries before use.",
+  "_version": "1.0.0",
+  "_lastUpdated": "2026-02-18",
+
+  "clean-packet": {
+    "description": "Clean, fully executed deed of trust with one mortgage lien",
+    "owners": ["John A. Smith", "Jane B. Smith"],
+    "property": {
+      "legalDescription": "Lot 12, Block 4, Sunset Heights Subdivision, as per Map Book 42, Page 16",
+      "apn": "123-456-789"
+    },
+    "lienHolders": [
+      { "holder": "First National Bank", "type": "Mortgage", "priority": 1, "recordingDate": "2018-03-15", "amount": 450000 }
+    ],
+    "activeDefects": [],
+    "expectedStatus": "CLEAR"
+  },
+
+  "complex-liens": {
+    "description": "Packet with 5 liens of different types",
+    "owners": ["ABC Property LLC"],
+    "property": {
+      "legalDescription": "Parcel 5, Tract 9012, Industrial Park North",
+      "apn": "987-654-321"
+    },
+    "lienHolders": [
+      { "holder": "Regions Bank", "type": "First Mortgage", "priority": 1, "recordingDate": "2015-06-01", "amount": 320000 },
+      { "holder": "Capital One", "type": "Second Mortgage", "priority": 2, "recordingDate": "2017-09-10", "amount": 75000 },
+      { "holder": "Internal Revenue Service", "type": "Federal Tax Lien", "priority": 3, "recordingDate": "2019-01-22", "amount": 42000 },
+      { "holder": "Sunrise HOA", "type": "HOA Assessment Lien", "priority": 4, "recordingDate": "2020-05-30", "amount": 8500 },
+      { "holder": "ABC Contractors Inc", "type": "Mechanic's Lien", "priority": 5, "recordingDate": "2021-11-08", "amount": 15000 }
+    ],
+    "activeDefects": [],
+    "expectedStatus": "ENCUMBERED"
+  },
+
+  "irs-lien": {
+    "description": "Packet with IRS federal tax lien as primary encumbrance",
+    "owners": ["Robert T. Dawson"],
+    "property": {
+      "legalDescription": "Lot 7, Block 2, Riverside Estates",
+      "apn": "456-789-123"
+    },
+    "lienHolders": [
+      { "holder": "Wells Fargo Bank", "type": "First Mortgage", "priority": 1, "recordingDate": "2016-04-18", "amount": 290000 },
+      { "holder": "Internal Revenue Service", "type": "Federal Tax Lien", "priority": 2, "recordingDate": "2022-07-14", "amount": 88500 }
+    ],
+    "activeDefects": [],
+    "expectedStatus": "ENCUMBERED"
+  },
+
+  "defect-missing-signature": {
+    "description": "Deed with missing grantor signature",
+    "owners": ["Maria L. Gonzalez"],
+    "property": {
+      "legalDescription": "Unit 204, Building A, Harborview Condominiums",
+      "apn": "789-123-456"
+    },
+    "lienHolders": [
+      { "holder": "SunTrust Mortgage", "type": "First Mortgage", "priority": 1, "recordingDate": "2014-11-02", "amount": 185000 }
+    ],
+    "activeDefects": [
+      { "type": "MISSING_SIGNATURE", "description": "Grantor signature absent on Deed of Trust dated 2014-11-02", "pageNumber": 3 }
+    ],
+    "expectedStatus": "DEFECTIVE"
+  },
+
+  "defect-incomplete-assignment": {
+    "description": "Assignment of mortgage with blank assignee field",
+    "owners": ["Park View LLC"],
+    "property": {
+      "legalDescription": "Lot 3, Orchard Hills Phase 2",
+      "apn": "321-654-987"
+    },
+    "lienHolders": [
+      { "holder": "Unknown — Assignment Incomplete", "type": "Mortgage Assignment", "priority": 1, "recordingDate": "2019-08-25", "amount": 210000 }
+    ],
+    "activeDefects": [
+      { "type": "INCOMPLETE_ASSIGNMENT", "description": "Assignment of Mortgage missing assignee name — blank field on page 7", "pageNumber": 7 }
+    ],
+    "expectedStatus": "DEFECTIVE"
+  },
+
+  "defect-ownership-gap": {
+    "description": "Title chain transfers from A to C, skipping B",
+    "owners": ["Clearwater Investments LLC"],
+    "property": {
+      "legalDescription": "NE Quarter, Section 14, Township 4N, Range 2E",
+      "apn": "654-321-098"
+    },
+    "lienHolders": [
+      { "holder": "Midwest Bank", "type": "First Mortgage", "priority": 1, "recordingDate": "2020-03-12", "amount": 175000 }
+    ],
+    "activeDefects": [
+      { "type": "OWNERSHIP_CHAIN_GAP", "description": "Title transferred from Johnson Heirs to Clearwater Investments LLC with no intermediate deed from Martin D. Johnson individually", "pageNumber": 12 }
+    ],
+    "expectedStatus": "DEFECTIVE"
+  },
+
+  "defect-unresolved-lien": {
+    "description": "Active lien with no corresponding release document",
+    "owners": ["David K. Williams"],
+    "property": {
+      "legalDescription": "Lot 22, Forest Glen Subdivision, Block 9",
+      "apn": "111-222-333"
+    },
+    "lienHolders": [
+      { "holder": "Chase Home Finance", "type": "First Mortgage", "priority": 1, "recordingDate": "2012-05-20", "amount": 340000 },
+      { "holder": "City of Columbus", "type": "Municipal Tax Lien", "priority": 2, "recordingDate": "2018-09-01", "amount": 12400 }
+    ],
+    "activeDefects": [
+      { "type": "UNRESOLVED_LIEN", "description": "Municipal Tax Lien from City of Columbus (recorded 2018-09-01) — no release or satisfaction found in packet", "pageNumber": 18 }
+    ],
+    "expectedStatus": "DEFECTIVE"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "npl-title-packet-qa-automation",
+  "version": "1.0.0",
+  "description": "Playwright JS test automation suite for NPL Title Packet Review System",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test tests/api/ --grep @api",
+    "test:ui": "playwright test tests/ui/ --grep @ui",
+    "test:ingestion": "playwright test tests/ingestion/",
+    "test:extraction": "playwright test tests/extraction/",
+    "test:lien": "playwright test tests/lien/",
+    "test:defect": "playwright test tests/defect/",
+    "test:report": "playwright test tests/report/",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ci": "playwright test --reporter=html,json",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.44.0",
+    "dotenv": "^16.4.5",
+    "faker": "^6.6.6",
+    "axios": "^1.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0"
+  }
+}
